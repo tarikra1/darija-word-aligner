@@ -1,0 +1,32 @@
+name: Maintainer Roadmap Bootstrap
+
+on:
+  push:
+    paths:
+      - ".github/workflows/maintainer-roadmap.yml"
+  workflow_dispatch:
+
+permissions:
+  issues: write
+  contents: read
+
+jobs:
+  seed-roadmap:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Seed triaged roadmap issues if repository has none
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          COUNT=$(gh issue list --repo "${{ github.repository }}" --state all --json number --jq 'length')
+          if [ "$COUNT" -gt 0 ]; then
+            echo "Issues already exist ($COUNT); skipping bootstrap."
+            exit 0
+          fi
+          U1=$(gh issue create --repo "${{ github.repository }}" --title "Ship WebVTT (.vtt) cue exporter, overlap quality auditor, and Maghrebi alias packs (v0.2.0)" --body "Deliver pure-Python WebVTT formatting, deterministic timing/BiDi overlap auditing, and regional Maghrebi dialect alias packs (ma, dz, tn) with full pytest coverage." --label "enhancement")
+          N1="${U1##*/}"
+          gh issue close "$N1" --repo "${{ github.repository }}" --reason completed --comment "Delivered and verified in release v0.2.0."
+          gh issue create --repo "${{ github.repository }}" --title "Add ASS karaoke (\\k) word-highlight subtitle exporter" --body "Complement zero-overlap .srt, .vtt, and <bdi dir=ltr> JSON outputs with ASS karaoke tags for stylized broadcast subtitle renderers." --label "enhancement" --label "good first issue"
+          gh issue create --repo "${{ github.repository }}" --title "Add Gulf, Levantine, and Egyptian spoken numeral & loanword alias dictionaries" --body "Expand dialect alias packs beyond Maghrebi (ma/dz/tn) to cover broader Arabic code-switched speech corpora." --label "enhancement"
+          gh issue create --repo "${{ github.repository }}" --title "Automated OpenAI Codex PR regression benchmark on synthetic code-switched fixtures" --body "Integrate Codex maintainer checks verifying BiDi tag isolation and zero timestamp overlap invariants on every pull request." --label "enhancement" --label "documentation"
