@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "darija-word-aligner"
-version = "0.1.0"
+version = "0.2.0"
 description = 'Multi-model CTC acoustic word-level forced aligner for Moroccan Darija, Modern Standard Arabic, French, and English code-switched speech with BiDi HTML & SRT export.'
 readme = "README.md"
 license = {text = "MIT"}
