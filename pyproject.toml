@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "darija-word-aligner"
+version = "0.1.0"
+description = 'Multi-model CTC acoustic word-level forced aligner for Moroccan Darija, Modern Standard Arabic, French, and English code-switched speech with BiDi HTML & SRT export.'
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [
+  {name = "Tarik", email = "209460571+tarikra1@users.noreply.github.com"}
+]
+keywords = ["open-source", "python", "cli", "ai-agents", "multilingual", "media-engineering"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=7.4", "ruff>=0.4"]
+gpu = ["torch>=2.1", "whisperx>=3.1.5", "faster-whisper>=1.0.3"]
+
+[project.scripts]
+darija-align = "darija_word_aligner.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/tarikra1/darija-word-aligner"
+Repository = "https://github.com/tarikra1/darija-word-aligner"
+Issues = "https://github.com/tarikra1/darija-word-aligner/issues"
+Changelog = "https://github.com/tarikra1/darija-word-aligner/blob/main/CHANGELOG.md"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
